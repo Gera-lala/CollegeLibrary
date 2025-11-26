@@ -1,0 +1,68 @@
+﻿<Window x:Class="CollegeLibrary.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мини-библиотека колледжа" Height="601" Width="850">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="SearchTextBox" Width="150" Margin="5" TextChanged="SearchTextBox_TextChanged"/>
+            <ComboBox x:Name="AuthorFilterComboBox" Width="150" Margin="5" 
+                      DisplayMemberPath="FullName" SelectionChanged="AuthorFilterComboBox_SelectionChanged"/>
+            <CheckBox x:Name="ShowArchivedCheckBox" Content="Показывать архив" Margin="5" 
+                      Checked="ShowArchivedCheckBox_Changed" Unchecked="ShowArchivedCheckBox_Changed"/>
+            <Button Content="Добавить" Click="AddButton_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Изменить" Click="EditButton_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Удалить" Click="DeleteButton_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Обновить" Click="RefreshButton_Click" Margin="5" Padding="10,5"/>
+        </StackPanel>
+
+
+        <TabControl Grid.Row="1" Margin="10" x:Name="MainTabControl">
+          
+            <TabItem x:Name="BooksTab" Header="Книги">
+                <DataGrid x:Name="BooksGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="200"/>
+                        <DataGridTextColumn Header="Автор" Binding="{Binding Author.FullName}" Width="150"/>
+                        <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="80"/>
+                        <DataGridCheckBoxColumn Header="Архив" Binding="{Binding IsArchived}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+          
+            <TabItem x:Name="AuthorsTab" Header="Авторы">
+                <DataGrid x:Name="AuthorsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="200"/>
+                        <DataGridTextColumn Header="Год рождения" Binding="{Binding BirthYear}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+          
+            <TabItem x:Name="LoansTab" Header="Выдачи">
+                <DataGrid x:Name="LoansGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Книга" Binding="{Binding Book.Title}" Width="150"/>
+                        <DataGridTextColumn Header="Студент" Binding="{Binding Student.FullName}" Width="150"/>
+                        <DataGridTextColumn Header="Дата выдачи" Binding="{Binding LoanDate, StringFormat=d}" Width="100"/>
+                        <DataGridTextColumn Header="Срок сдачи" Binding="{Binding DueDate, StringFormat=d}" Width="100"/>
+                        <DataGridTextColumn Header="Возврат" Binding="{Binding ReturnDate, StringFormat=d}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar Grid.Row="2">
+            <TextBlock x:Name="StatusTextBlock" Text="Готов"/>
+        </StatusBar>
+    </Grid>
+</Window>

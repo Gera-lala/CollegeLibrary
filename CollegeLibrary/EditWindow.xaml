@@ -1,0 +1,57 @@
+﻿<Window x:Class="CollegeLibrary.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить/Изменить" Height="440" Width="500"
+        WindowStartupLocation="CenterOwner">
+    
+    <StackPanel Margin="20">
+        <TextBlock Text="Добавление новой записи" FontSize="16" FontWeight="Bold" Margin="0,0,0,20"/>
+        
+        <TextBlock Text="Тип записи:" Margin="0,0,0,5"/>
+        <ComboBox x:Name="TypeComboBox" SelectedIndex="0">
+            <ComboBoxItem Content="Книга"/>
+            <ComboBoxItem Content="Автор"/>
+            <ComboBoxItem Content="Выдача"/>
+        </ComboBox>
+        
+    
+        <StackPanel x:Name="BookPanel" Margin="0,20,0,0">
+            <TextBlock Text="Название книги:" Margin="0,0,0,5"/>
+            <TextBox x:Name="BookTitleTextBox" Height="25"/>
+            
+            <TextBlock Text="Автор:" Margin="0,10,0,5"/>
+            <ComboBox x:Name="AuthorComboBox" Height="25" DisplayMemberPath="FullName"/>
+            
+            <TextBlock Text="Год издания:" Margin="0,10,0,5"/>
+            <TextBox x:Name="YearTextBox" Height="25"/>
+            
+            <CheckBox x:Name="IsArchivedCheckBox" Content="Архивная" Margin="0,10,0,0"/>
+        </StackPanel>
+        
+        <StackPanel x:Name="AuthorPanel" Margin="0,20,0,0" Visibility="Collapsed">
+            <TextBlock Text="ФИО автора:" Margin="0,0,0,5"/>
+            <TextBox x:Name="AuthorNameTextBox" Height="25"/>
+            
+            <TextBlock Text="Год рождения:" Margin="0,10,0,5"/>
+            <TextBox x:Name="BirthYearTextBox" Height="25"/>
+        </StackPanel>
+
+        <StackPanel x:Name="LoanPanel" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="Книга:" FontWeight="Bold"/>
+            <ComboBox x:Name="BookComboBox" Margin="0,0,0,10" DisplayMemberPath="Title" DropDownOpened="BookComboBox_DropDownOpened"/>
+
+            <TextBlock Text="Студент:" FontWeight="Bold"/>
+            <ComboBox x:Name="StudentComboBox" Margin="0,0,0,10" DisplayMemberPath="FullName" DropDownOpened="StudentComboBox_DropDownOpened"/>
+
+            <TextBlock Text="Дата выдачи:" FontWeight="Bold"/>
+            <DatePicker x:Name="LoanDatePicker" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Срок возврата:" FontWeight="Bold"/>
+            <DatePicker x:Name="DueDatePicker" Margin="0,0,0,10"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,30">
+            <Button Content="Сохранить" Click="SaveButton_Click" Width="100" Height="30" Margin="10"/>
+            <Button Content="Отмена" Click="CancelButton_Click" Width="100" Height="30" Margin="10"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
